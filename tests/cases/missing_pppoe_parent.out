@@ -1,0 +1,4 @@
+Interface       MAC-Address     IPv4-Address Netmask Network-Size Link-Speed Admin Link Type 
+--------------- --------------- ------------ ------- ------------ ---------- ----- ---- -----
+pppoe0          abcdefghijklmno -            -       -            -          up    -    PPPoE
+abcdefghijklmno -               -            -       -            -          -     -    -    

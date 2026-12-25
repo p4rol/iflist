@@ -1,0 +1,21 @@
+00:00:01
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type     
+--------- ---------- ----- ---- -------- --------- --------- --------- ---------
+em0       1 Gbps     up    up        100        50  100 kbps   50 kbps Ethernet 
+em9       1 Gbps     up    up          -         -         -         - Ethernet 
+pppoe1    -          up    down        -         -         -         - PPP      
+tap0      -          up    up          -         -         -         - Ethernet 
+tap1      -          up    up          -         -         -         - Ethernet 
+vlan20    -          up    up          -         -         -         - VLAN     
+wg0       -          up    -           -         -         -         - WireGuard
+
+00:00:02
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type     
+--------- ---------- ----- ---- -------- --------- --------- --------- ---------
+em0       1 Gbps     up    up        200       100  200 kbps  100 kbps Ethernet 
+em9       1 Gbps     up    up        100        50  100 kbps   50 kbps Ethernet 
+pppoe1    -          up    up          3         3  1.2 kbps  1.2 kbps PPP      
+tap0      -          up    up         20        30   20 kbps   32 kbps Ethernet 
+tap1      -          up    up         50        25   50 kbps   25 kbps Ethernet 
+vlan20    -          up    up         10         5   10 kbps    5 kbps VLAN     
+wg0       -          up    -           8         8    8 kbps    8 kbps WireGuard

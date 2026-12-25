@@ -1,0 +1,5 @@
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate Out-Rate Type    
+--------- ---------- ----- ---- -------- --------- --------- -------- --------
+pppoe0    -          up    up       1020       712  9.8 Mbps 1.2 Mbps PPPoE   
+vlan100   -          up    up       1023       715 10.1 Mbps 1.3 Mbps VLAN    
+ix0       1 Gbps     up    up       1025       716 10.2 Mbps 1.3 Mbps Ethernet

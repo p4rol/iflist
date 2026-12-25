@@ -1,0 +1,5 @@
+Interface MAC-Address       IPv4-Address Netmask Network-Size Link-Speed Admin Link Type    
+--------- ----------------- ------------ ------- ------------ ---------- ----- ---- --------
+vlan7     svlan100          -            -       -            -          up    -    VLAN    
+svlan100  em1               -            -       -            -          up    -    VLAN    
+em1       02:00:00:00:00:a1 -            -       -            -          up    -    Ethernet

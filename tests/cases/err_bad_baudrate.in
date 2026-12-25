@@ -1,0 +1,2 @@
+iface em0
+baudrate 1e9

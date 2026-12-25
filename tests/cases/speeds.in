@@ -1,0 +1,51 @@
+# Link speed from the kernel's bits per second: the largest unit not
+# above the value, one decimal when it is not whole. v0.0.0 knew only 10,
+# 100 and 1000 Mbps, so faster links showed "-". A VLAN shows "-" as in
+# v0.0.0; 0 means unknown, also "-".
+iface sp00
+kind ether
+iface sp01
+kind ether
+baudrate 1
+iface sp02
+kind ether
+baudrate 9600
+iface sp03
+kind wireless
+baudrate 5500000
+iface sp04
+kind ether
+baudrate 10000000
+iface sp05
+kind wireless
+baudrate 54000000
+iface sp06
+kind ether
+baudrate 100000000
+iface sp07
+kind ether
+baudrate 999950000
+iface sp08
+kind ether
+baudrate 1000000000
+iface sp09
+kind ether
+baudrate 2500000000
+iface sp10
+kind ether
+baudrate 5000000000
+iface sp11
+kind ether
+baudrate 10000000000
+iface sp12
+kind ether
+baudrate 25000000000
+iface sp13
+kind ether
+baudrate 100000000000
+iface sp14
+kind ether
+baudrate 400000000000
+iface sp15
+kind vlan
+baudrate 1000000000

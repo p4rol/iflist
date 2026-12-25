@@ -1,0 +1,9 @@
+Interface MAC-Address IPv4-Address Netmask Network-Size Link-Speed Admin Link Type     
+--------- ----------- ------------ ------- ------------ ---------- ----- ---- ---------
+em0       -           -            -       -            -          up    up   Other    
+em9       -           -            -       -            1 Gbps     up    up   Ethernet 
+pppoe1    -           -            -       -            -          up    up   PPP      
+tap0      -           -            -       -            -          up    up   Tunnel   
+tap1      -           -            -       -            -          up    up   Ethernet 
+vlan20    -           -            -       -            -          up    up   VLAN     
+wg0       -           -            -       -            -          up    -    WireGuard

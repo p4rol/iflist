@@ -1,0 +1,7 @@
+# Columns grow to the longest value: a 15-character name (the maximum),
+# an address longer than its header, and the largest possible speed.
+iface abcdefghijklmno
+up
+lladdr 02:ab:cd:ef:01:23
+inet 203.0.113.254 255.255.255.128
+baudrate 18446744073709551615

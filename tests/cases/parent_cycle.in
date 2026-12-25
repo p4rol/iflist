@@ -1,0 +1,25 @@
+# vlan10 and vlan20 name each other as parent. The kernel cannot do this,
+# but v0.0.0 looped forever on it once another chain was present. Links
+# are made in name order and the one that would close the cycle is not:
+# vlan10 is on vlan20, and vlan20 has no parent.
+iface em0
+kind ether
+up
+lladdr 02:00:00:00:00:60
+
+iface pppoe0
+kind pppoe
+up
+pppoe-parent em0
+
+iface vlan10
+kind vlan
+up
+lladdr 02:00:00:00:00:61
+vlan-parent vlan20
+
+iface vlan20
+kind vlan
+up
+lladdr 02:00:00:00:00:62
+vlan-parent vlan10

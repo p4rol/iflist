@@ -1,0 +1,6 @@
+00:00:01
+vlan100   -          up    up        100        50  100 kbps   40 kbps VLAN    
+ix0       1 Gbps     up    up        100        50  100 kbps   40 kbps Ethernet
+em0       1 Gbps     up    up         50        40  500 kbps   40 kbps Ethernet
+gone0     -          up    -           1         1   800 bps   800 bps Tunnel  
+lo0       -          up    -          10        10    8 kbps    8 kbps Loopback

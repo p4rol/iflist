@@ -1,0 +1,27 @@
+# Packet and byte counters. They do not change the table: the same
+# file without its counters lines gives the same output. Values from 0
+# to 2^64 - 1, with blanks and tabs between them; pflog0 has none.
+iface lo0
+kind loop
+up
+inet 127.0.0.1 255.0.0.0
+counters 1520 1520 211280 211280
+
+iface ix0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:01
+baudrate 1000000000
+counters	0  0	0 0
+
+iface em0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:02
+counters 18446744073709551615 18446744073709551615 18446744073709551615 18446744073709551615
+
+iface pflog0
+kind pflog
+up

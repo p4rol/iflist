@@ -1,0 +1,28 @@
+# Two readings, half a second apart. The table shows the second:
+# gone0 was destroyed between them and is not shown; new0 was made
+# between them and is. Names may come again in the second reading.
+elapsed 0.5
+iface em0
+kind ether
+up
+link up
+counters 100 50 150000 60000
+
+iface gone0
+kind tunnel
+up
+counters 1 1 1 1
+
+reading
+
+iface new0
+kind wireguard
+up
+counters 5 5 500 500
+
+iface em0
+kind ether
+up
+link up
+baudrate 1000000000
+counters 1120 762 1375000 210000

@@ -1,0 +1,2 @@
+iface pppoe0
+pppoe-parent abcdefghijklmnop

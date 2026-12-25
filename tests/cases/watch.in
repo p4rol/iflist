@@ -1,0 +1,113 @@
+# -w: four readings. The first is full; the later ones have only
+# what getifaddrs gives, as iflist -w reads them (here not even the
+# kind, so new0 is Other).
+# Over 1, 2 and 0.5 seconds each interface has different traffic, so a
+# rate taken against the wrong reading shows. gone0 is destroyed after
+# the second reading; new0 is made after it and is shown from the third
+# table on, with "-" in its first. em0 goes down before
+# the last reading. Without -w the table shows the last reading.
+iface ix0
+kind ether
+up
+link up
+baudrate 1000000000
+counters 1000 2000 300000 400000
+
+iface vlan100
+kind vlan
+vlan-parent ix0
+up
+link up
+counters 500 600 70000 80000
+
+iface em0
+kind ether
+up
+link up
+baudrate 1000000000
+counters 0 0 0 0
+
+iface lo0
+kind loop
+up
+counters 10 10 1000 1000
+
+iface gone0
+kind tunnel
+up
+counters 1 1 100 100
+
+reading 1
+
+iface gone0
+up
+counters 2 2 200 200
+
+iface lo0
+up
+counters 20 20 2000 2000
+
+iface em0
+up
+link up
+counters 50 40 62500 5000
+
+iface vlan100
+up
+link up
+counters 600 650 82500 85000
+
+iface ix0
+up
+link up
+counters 1100 2050 312500 405000
+
+reading 2
+
+iface new0
+up
+counters 9 9 900 900
+
+iface ix0
+up
+link up
+counters 1500 2450 362500 455000
+
+iface vlan100
+up
+link up
+counters 900 1050 122500 135000
+
+iface em0
+up
+link up
+counters 250 140 262500 105000
+
+iface lo0
+up
+counters 60 60 6000 6000
+
+reading 0.5
+
+iface lo0
+up
+counters 70 70 7000 7000
+
+iface em0
+down
+link down
+counters 250 140 262500 105000
+
+iface vlan100
+up
+link up
+counters 1400 1300 1372500 197500
+
+iface ix0
+up
+link up
+counters 2000 2700 1612500 517500
+
+iface new0
+up
+counters 10 10 1000 1000

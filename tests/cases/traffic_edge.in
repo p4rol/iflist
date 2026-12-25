@@ -1,0 +1,51 @@
+# The traffic view's "-" and its unit boundaries, 2 seconds apart.
+# new0 was made between the readings and gone0 destroyed (not shown);
+# reset0's counters went down (destroyed and made again); nocount0 has
+# no counters; quiet0 had no traffic. vlan7's parent em7 is not listed:
+# its added row has no rates. vlan7: 24690 packets in 2 s is 12.3k/s,
+# 19998 is 9999/s, 249990 bytes is 999.96 kbps (1 Mbps), 24988 bytes is
+# 99.952 kbps (100 kbps).
+elapsed 2
+iface gone0
+kind tunnel
+up
+counters 5 5 5 5
+iface reset0
+kind ether
+up
+counters 1000 1000 100000 100000
+iface nocount0
+kind other
+up
+iface quiet0
+kind ether
+up
+counters 77 77 7700 7700
+iface vlan7
+kind vlan
+up
+vlan-parent em7
+counters 10 10 1000 1000
+
+reading
+
+iface new0
+kind wireguard
+up
+counters 3 3 300 300
+iface reset0
+kind ether
+up
+counters 2 2 200 200
+iface nocount0
+kind other
+up
+iface quiet0
+kind ether
+up
+counters 77 77 7700 7700
+iface vlan7
+kind vlan
+up
+vlan-parent em7
+counters 24700 20008 250990 25988

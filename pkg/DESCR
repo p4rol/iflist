@@ -1,0 +1,11 @@
+iflist lists the network interfaces of an OpenBSD system in one table:
+link-level address, first IPv4 address, netmask and network size, link
+speed, the administrator's setting (up or down), link state and type.
+VLAN and PPPoE interfaces show their parent and are listed next to it.
+It can show only the groups of the interfaces named, and with -r the
+packets and bits per second each interface sends and receives; with -w,
+every second, in intervals that join up.
+
+It reads the kernel with getifaddrs(3) and ioctls only, then restricts
+itself with pledge("stdio"), or with -w pledge("stdio route") to go on
+reading the counters.

@@ -1,0 +1,11 @@
+# An interface that names itself as parent gets no parent.
+iface em0
+kind ether
+up
+lladdr 02:00:00:00:00:70
+
+iface vlan10
+kind vlan
+up
+lladdr 02:00:00:00:00:71
+vlan-parent vlan10

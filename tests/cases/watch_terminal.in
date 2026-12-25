@@ -1,0 +1,70 @@
+# -u: standard output is a terminal, so each table is written over
+# the one before. The tables change shape: the first has three rows;
+# in the second gone0 is gone and wg0 is new, so Type is wider; in the
+# third wg0 is gone too, so the lines are shorter and there is one row
+# fewer. Each line ends by clearing the rest of the line, and each
+# table by clearing the rest of the screen.
+terminal
+
+iface em0
+kind ether
+up
+link up
+baudrate 1000000000
+counters 1000 1000 100000 100000
+
+iface tap0
+kind ether
+up
+link up
+counters 500 500 50000 50000
+
+iface gone0
+kind tunnel
+up
+counters 10 10 1000 1000
+
+reading 1
+
+iface em0
+up
+link up
+counters 1100 1050 112500 106250
+
+iface tap0
+up
+link up
+counters 510 520 51250 52500
+
+iface gone0
+up
+counters 12 12 1200 1200
+
+reading 1
+
+iface em0
+up
+link up
+counters 1300 1150 137500 118750
+
+iface tap0
+up
+link up
+counters 530 540 53750 55000
+
+iface wg0
+kind wireguard
+up
+counters 5 5 500 500
+
+reading 1
+
+iface em0
+up
+link up
+counters 1400 1200 150000 125000
+
+iface tap0
+up
+link up
+counters 560 550 57500 56250

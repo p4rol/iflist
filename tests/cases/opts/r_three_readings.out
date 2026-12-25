@@ -1,0 +1,7 @@
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s  In-Rate Out-Rate Type 
+--------- ---------- ----- ---- -------- --------- -------- -------- -----
+em0       -          down  down        0         0    0 bps    0 bps Other
+ix0       -          up    up       1000       500  20 Mbps   1 Mbps Other
+lo0       -          up    -          20        20  16 kbps  16 kbps Other
+new0      -          up    -           2         2 1.6 kbps 1.6 kbps Other
+vlan100   -          up    up       1000       500  20 Mbps   1 Mbps Other

@@ -1,0 +1,27 @@
+# Prefix lengths and network sizes, an address with no netmask, and none.
+# /0 and /1 were undefined in v0.0.0 (1 << 32 and 1 << 31 on an int).
+# A mask whose one bits are not contiguous is shown in dotted form; its
+# size is 2 to the number of zero bits (v0.0.0 showed it as /8).
+iface vether0
+inet 10.0.0.1 255.0.0.0
+iface vether1
+inet 172.16.0.1 255.255.0.0
+iface vether2
+inet 192.168.1.1 255.255.255.0
+iface vether3
+inet 192.0.2.1 255.255.255.252
+iface vether4
+inet 192.0.2.5 255.255.255.254
+iface vether5
+inet 192.0.2.9 255.255.255.255
+iface vether6
+inet 128.0.0.1 192.0.0.0
+iface vether7
+inet 192.0.2.13
+iface vether8
+iface vether9
+inet 10.9.0.1 0.0.0.0
+iface vether10
+inet 10.10.0.1 128.0.0.0
+iface vether11
+inet 10.11.0.1 255.0.255.0

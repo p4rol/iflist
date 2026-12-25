@@ -1,0 +1,9 @@
+# Names whose units are equal as numbers still have a fixed order (the
+# whole name decides), and a name without a unit comes first. Found by
+# the fuzzer with the tie-break removed: em00 and em0 swapped places when
+# the input was reversed.
+iface em1
+iface em01
+iface em00
+iface em0
+iface em

@@ -1,0 +1,109 @@
+# The router case read twice, 1 second apart, with the traffic of the
+# mock-up of 2026-12-23 (iflist -r): PPPoE over a VLAN over ix0 for the
+# WAN, em0 for the LAN. The counters of the first reading are
+# arbitrary; the second adds one second of traffic.
+elapsed 1
+
+iface lo0
+kind loop
+up
+lladdr 00:00:00:00:00:00
+inet 127.0.0.1 255.0.0.0
+counters 2352249 2352249 1261150353 1261150353
+
+iface ix0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:01
+baudrate 1000000000
+counters 233412790 221904417 30111502711 21360201733
+
+iface em0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:02
+inet 192.168.10.1 255.255.255.0
+baudrate 1000000000
+counters 6700219 12441292 3071632569 12862391677
+
+iface enc0
+kind enc
+link up
+down
+counters 0 0 0 0
+
+iface pflog0
+kind pflog
+up
+counters 0 41871 0 3884125
+
+iface vlan100
+kind vlan
+link up
+up
+lladdr 02:00:00:00:00:01
+vlan-parent ix0
+counters 233400012 221893100 29290001234 20470002345
+
+iface pppoe0
+kind pppoe
+link up
+up
+inet 203.0.113.200 255.255.255.255
+pppoe-parent vlan100
+counters 222612723 211828894 28702802725 20275958060
+
+reading
+
+iface lo0
+kind loop
+up
+lladdr 00:00:00:00:00:00
+inet 127.0.0.1 255.0.0.0
+counters 2352263 2352263 1261151728 1261151728
+
+iface ix0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:01
+baudrate 1000000000
+counters 233413815 221905133 30112777711 21360364233
+
+iface em0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:02
+inet 192.168.10.1 255.255.255.0
+baudrate 1000000000
+counters 6700950 12442307 3071807569 12863629177
+
+iface enc0
+kind enc
+link up
+down
+counters 0 0 0 0
+
+iface pflog0
+kind pflog
+up
+counters 0 41874 0 3884375
+
+iface vlan100
+kind vlan
+link up
+up
+lladdr 02:00:00:00:00:01
+vlan-parent ix0
+counters 233401035 221893815 29291263734 20470164845
+
+iface pppoe0
+kind pppoe
+link up
+up
+inet 203.0.113.200 255.255.255.255
+pppoe-parent vlan100
+counters 222613743 211829606 28704027725 20276108060

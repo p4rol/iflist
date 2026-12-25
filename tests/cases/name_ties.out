@@ -1,0 +1,7 @@
+Interface MAC-Address IPv4-Address Netmask Network-Size Link-Speed Admin Link Type 
+--------- ----------- ------------ ------- ------------ ---------- ----- ---- -----
+em        -           -            -       -            -          down  -    Other
+em0       -           -            -       -            -          down  -    Other
+em00      -           -            -       -            -          down  -    Other
+em01      -           -            -       -            -          down  -    Other
+em1       -           -            -       -            -          down  -    Other

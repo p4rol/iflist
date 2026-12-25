@@ -1,0 +1,362 @@
+.\" Copyright (c) 2024-2026 p4rol
+.\"
+.\" Permission to use, copy, modify, and distribute this software for any
+.\" purpose with or without fee is hereby granted, provided that the above
+.\" copyright notice and this permission notice appear in all copies.
+.\"
+.\" THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+.\" WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+.\" MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+.\" ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+.\" WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+.\" ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+.\" OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+.\"
+.\" iflist(8): list network interfaces
+.Dd December 25, 2026
+.Dt IFLIST 8
+.Os
+.Sh NAME
+.Nm iflist
+.Nd list network interfaces with their addresses, speed, parents and traffic
+.Sh SYNOPSIS
+.Nm iflist
+.Op Fl HhruVw
+.Op Fl c Ar count
+.Op Fl i Ar seconds
+.Op Ar interface ...
+.Sh DESCRIPTION
+.Nm
+prints one line for each network interface: its link-level address,
+its first IPv4 address with netmask and network size, link speed,
+whether the administrator has set it up, the state of its link, and its
+type.
+A VLAN or PPPoE interface shows its parent in place of a link-level
+address and is listed next to it: each chain of interfaces is a group,
+each interface before its parent, groups first and ordered by the name
+of the interface at the top, then the interfaces that belong to no
+group.
+Names are ordered by driver and then by unit number, so
+.Li em2
+comes before
+.Li em10 .
+.Pp
+With interface names,
+.Nm
+shows only the groups those interfaces belong to.
+.Pp
+With
+.Fl r ,
+.Nm
+reads the interfaces twice, an interval apart, and prints the traffic
+view instead: link speed, Admin, Link, the packets and bits per second
+in and out over the interval, and the type.
+.Pp
+With
+.Fl w ,
+.Nm
+goes on reading and prints a traffic view every interval, each under
+the one before, until it is interrupted.
+Each reading ends one interval and starts the next, so the intervals
+join up: every packet is counted in exactly one of them, and the
+tables can be added up.
+Each table starts with a line with the local time of its reading, and
+after the first, a blank line comes before it.
+.Pp
+With
+.Fl u ,
+each table is written over the one before instead, when the output is a
+terminal.
+.Pp
+The options are as follows:
+.Bl -tag -width Ds
+.It Fl c Ar count
+With
+.Fl u
+or
+.Fl w ,
+stop after
+.Ar count
+tables, from 1 to 1000000000.
+.It Fl H
+Leave out the header and the line under it.
+The columns keep the widths they would have with the header.
+.It Fl h
+Print the usage and exit.
+.It Fl i Ar seconds
+With
+.Fl r ,
+.Fl u
+or
+.Fl w ,
+the interval between two readings, in whole seconds from 1 to 60.
+The default is 1.
+.It Fl r
+Print the traffic view.
+.Nm
+waits for the interval before it prints anything.
+.It Fl u
+As
+.Fl w ,
+but each table is written over the one before, which stays on the
+screen when
+.Nm
+is interrupted.
+.Nm
+moves the cursor back up over the table before with the ANSI (VT100)
+codes that xterm, tmux and the console understand; the lines above the
+first table are kept.
+When the output is not a terminal,
+.Fl u
+prints exactly what
+.Fl w
+prints.
+.It Fl V
+Print the version and exit.
+.It Fl w
+Print the traffic view every interval, as described above.
+Implies
+.Fl r ,
+as
+.Fl u
+does.
+The output is flushed after each table, so it can go to a pipe or a
+file as it is printed.
+.El
+.Ss Columns
+A value that is not known or does not apply is shown as
+.Sq - .
+.Bl -tag -width "Network-Size"
+.It Interface
+The interface name.
+.It MAC-Address
+The link-level address if it is six bytes long and not all zeros.
+For a VLAN or PPPoE interface, the name of its parent instead.
+.It IPv4-Address
+The first IPv4 address of the interface.
+.It Netmask
+The netmask as a prefix length, such as
+.Li /24 ,
+or in dotted form, such as
+.Li 255.0.255.0 ,
+when its one bits are not contiguous.
+.It Network-Size
+The number of addresses the netmask spans: 2 to the number of zero
+bits in it.
+.It Link-Speed
+The rate of the active media, from the kernel's media table, or for an
+interface without media the speed it reports, as in
+.Li 100 Mbps ,
+.Li 1 Gbps
+or
+.Li 2.5 Gbps .
+A VLAN shows none.
+.It Admin
+What the administrator set:
+.Li up
+or
+.Li down ,
+as with
+.Ic ifconfig Ar interface Cm up
+or
+.Cm down
+.Pq the Dv IFF_UP No flag .
+An interface that was never brought up is
+.Li down
+too.
+.It Link
+What the kernel reports of the link:
+.Li up ,
+or
+.Li down
+for no cable, no carrier or no PPPoE session;
+.Sq -
+when the interface reports no link state, as
+.Xr lo 4
+and
+.Xr pflog 4
+do.
+Admin and Link are independent: an interface set down can still have a
+link.
+.It Type
+What the kernel says the interface is:
+.Li VLAN
+if it answers
+.Dv SIOCGETVLAN ,
+.Li PPPoE
+if it answers
+.Dv PPPOEGETPARMS ,
+and otherwise from its interface type:
+.Li Ethernet ,
+.Li Wireless ,
+.Li PPP ,
+.Li Loopback ,
+.Li pflog ,
+.Li enc ,
+.Li pfsync ,
+.Li Bridge ,
+.Li CARP ,
+.Li Tunnel ,
+.Li WireGuard
+or
+.Li Other .
+.It In-Pkt/s
+With
+.Fl r ,
+the packets received per second over the interval: a whole number up
+to 9999, then in thousands, millions or thousands of millions, as in
+.Li 12.3k ,
+.Li 1.2M
+or
+.Li 3G .
+.It Out-Pkt/s
+The packets sent per second, as In-Pkt/s.
+.It In-Rate
+The bits received per second over the interval, in the units of
+Link-Speed, as in
+.Li 0 bps ,
+.Li 11 kbps
+or
+.Li 9.8 Mbps .
+.It Out-Rate
+The bits sent per second, as In-Rate.
+.El
+.Pp
+The four traffic columns show
+.Sq -
+for an interface that was made between the two readings, that has no
+counters, or whose counters went down because it was destroyed and
+made again in the interval.
+An interface destroyed in the interval is not shown.
+.Pp
+With
+.Fl w ,
+Admin, Link and the traffic come from each new reading, and Link-Speed
+and Type from the first, for the interfaces that were there at the
+start.
+An interface destroyed while
+.Nm
+runs is left out of the next table.
+One made while it runs is shown from the next table on, with
+.Sq -
+for the traffic in its first table.
+Its Type comes from its interface type and its Link-Speed from what it
+reports itself, without the requests of the first reading: a new VLAN
+is not listed next to its parent, a new PPPoE interface is shown as
+.Li PPP ,
+and a new interface with media shows
+.Sq -
+or the speed its driver reports.
+.Pp
+A byte outside printable ASCII in a name is shown as
+.Sq \&? .
+.Sh EXIT STATUS
+.Bl -tag -width Ds -compact
+.It 0
+Success.
+.It 1
+The interfaces could not be read, or memory ran out.
+.It 2
+An unknown option, or a bad
+.Fl c
+or
+.Fl i ,
+was given.
+.It 3
+A named interface does not exist; the others are still shown.
+With
+.Fl w ,
+nothing is shown.
+.El
+.Sh EXAMPLES
+A router with PPPoE over a VLAN:
+.Bd -literal -offset indent
+$ iflist
+Interface MAC-Address       IPv4-Address  Netmask Network-Size Link-Speed Admin Link Type
+--------- ----------------- ------------- ------- ------------ ---------- ----- ---- --------
+pppoe0    vlan100           203.0.113.200 /32     1            -          up    up   PPPoE
+vlan100   ix0               -             -       -            -          up    up   VLAN
+ix0       02:00:00:00:00:01 -             -       -            1 Gbps     up    up   Ethernet
+em0       02:00:00:00:00:02 192.168.10.1  /24     256          1 Gbps     up    up   Ethernet
+enc0      -                 -             -       -            -          down  up   enc
+lo0       -                 127.0.0.1     /8      16777216     -          up    -    Loopback
+pflog0    -                 -             -       -            -          up    -    pflog
+.Ed
+.Pp
+Only the group of
+.Li pppoe0 :
+the rows for
+.Li pppoe0 ,
+.Li vlan100
+and
+.Li ix0 .
+.Pp
+.Dl $ iflist pppoe0
+.Pp
+The traffic of the same router over one second:
+.Bd -literal -offset indent
+$ iflist -r
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate Out-Rate Type
+--------- ---------- ----- ---- -------- --------- --------- -------- --------
+pppoe0    -          up    up       1020       712  9.8 Mbps 1.2 Mbps PPPoE
+vlan100   -          up    up       1023       715 10.1 Mbps 1.3 Mbps VLAN
+ix0       1 Gbps     up    up       1025       716 10.2 Mbps 1.3 Mbps Ethernet
+em0       1 Gbps     up    up        731      1015  1.4 Mbps 9.9 Mbps Ethernet
+enc0      -          down  up          0         0     0 bps    0 bps enc
+lo0       -          up    -          14        14   11 kbps  11 kbps Loopback
+pflog0    -          up    -           0         3     0 bps   2 kbps pflog
+.Ed
+.Pp
+The LAN interface and the WAN group, every second, for two seconds:
+.Bd -literal -offset indent
+$ iflist -w -c 2 em0 pppoe0
+00:00:01
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type
+--------- ---------- ----- ---- -------- --------- --------- --------- --------
+pppoe0    -          up    up       1020       712  9.8 Mbps  1.2 Mbps PPPoE
+vlan100   -          up    up       1023       715 10.1 Mbps  1.3 Mbps VLAN
+ix0       1 Gbps     up    up       1025       716 10.2 Mbps  1.3 Mbps Ethernet
+em0       1 Gbps     up    up        731      1015  1.4 Mbps  9.9 Mbps Ethernet
+
+00:00:02
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type
+--------- ---------- ----- ---- -------- --------- --------- --------- --------
+pppoe0    -          up    up        980       690  9.2 Mbps  1.1 Mbps PPPoE
+vlan100   -          up    up        983       693  9.4 Mbps  1.2 Mbps VLAN
+ix0       1 Gbps     up    up        985       694  9.4 Mbps  1.2 Mbps Ethernet
+em0       1 Gbps     up    up        702       975  1.4 Mbps  9.5 Mbps Ethernet
+.Ed
+.Sh SEE ALSO
+.Xr netstat 1 ,
+.Xr systat 1 ,
+.Xr getifaddrs 3 ,
+.Xr ifmedia 4 ,
+.Xr pppoe 4 ,
+.Xr vlan 4 ,
+.Xr ifconfig 8
+.Sh HISTORY
+.Nm
+began as
+.Pa list_interfaces.c
+in a private collection of scripts.
+.Sh AUTHORS
+.An p4rol
+.Sh CAVEATS
+.Nm
+shows only the first IPv4 address of an interface, and no IPv6
+addresses.
+The traffic rates are averages over the whole interval.
+With
+.Fl w ,
+the time line shows when a reading was taken, to the second; the
+intervals themselves are measured to the nanosecond.
+.Fl u
+needs a window taller than the table: a table that does not fit
+scrolls its top out of reach, and the tables after it are written over
+the wrong lines.
+Use
+.Fl w
+then.
+It runs on
+.Ox
+only.

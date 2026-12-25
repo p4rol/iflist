@@ -1,0 +1,17 @@
+# Interfaces in a parent chain come before the others, even when the
+# others sort first by name.
+iface bridge0
+up
+iface carp0
+up
+inet 192.0.2.50 255.255.255.0
+iface em0
+kind ether
+up
+lladdr 02:00:00:00:00:40
+baudrate 1000000000
+iface vlan5
+kind vlan
+up
+lladdr 02:00:00:00:00:40
+vlan-parent em0

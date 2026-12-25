@@ -1,0 +1,9 @@
+Interface MAC-Address IPv4-Address Netmask Network-Size Link-Speed Admin Link Type 
+--------- ----------- ------------ ------- ------------ ---------- ----- ---- -----
+em0       -           -            -       -            -          up    up   Other
+enc0      -           -            -       -            -          down  up   Other
+ix0       -           -            -       -            -          up    up   Other
+lo0       -           -            -       -            -          up    -    Other
+pflog0    -           -            -       -            -          up    -    Other
+pppoe0    -           -            -       -            -          up    up   Other
+vlan100   -           -            -       -            -          up    up   Other

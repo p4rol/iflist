@@ -1,0 +1,10 @@
+# Names with a quote, a backslash and a non-ASCII letter. The kernel
+# only uses ASCII names; fixtures and the fuzzer need not. The table
+# shows each byte outside printable ASCII as "?".
+iface a"b0
+kind ether
+up
+iface c\d0
+kind ether
+iface é0
+kind other

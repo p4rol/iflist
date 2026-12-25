@@ -1,0 +1,2 @@
+iflist: -c needs -u or -w
+usage: iflist [-HhruVw] [-c count] [-i seconds] [interface ...]

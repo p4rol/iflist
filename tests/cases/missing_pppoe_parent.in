@@ -1,0 +1,7 @@
+# A PPPoE interface whose parent is not listed: the parent gets a row of
+# its own, and the MAC column is widened for the 15-character parent
+# name (v0.0.0 measured only the MAC addresses).
+iface pppoe0
+kind pppoe
+up
+pppoe-parent abcdefghijklmno

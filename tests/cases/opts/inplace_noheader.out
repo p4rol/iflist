@@ -1,0 +1,12 @@
+00:00:01[K
+em0       1 Gbps     up    up        100        50  100 kbps   50 kbps Ethernet[K
+gone0     -          up    -           2         2  1.6 kbps  1.6 kbps Tunnel  [K
+tap0      -          up    up         10        20   10 kbps   20 kbps Ethernet[K
+[J[4A00:00:02[K
+em0       1 Gbps     up    up        200       100  200 kbps  100 kbps Ethernet [K
+tap0      -          up    up         20        20   20 kbps   20 kbps Ethernet [K
+wg0       -          up    -           -         -         -         - WireGuard[K
+[J[4A00:00:03[K
+em0       1 Gbps     up    up        100        50  100 kbps   50 kbps Ethernet[K
+tap0      -          up    up         30        10   30 kbps   10 kbps Ethernet[K
+[J

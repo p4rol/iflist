@@ -1,0 +1,6 @@
+@comment iflist packing list for pkg_create(1); built by pkg/build.sh.
+@bin sbin/iflist
+@man man/man8/iflist.8
+share/fish/
+share/fish/vendor_completions.d/
+share/fish/vendor_completions.d/iflist.fish

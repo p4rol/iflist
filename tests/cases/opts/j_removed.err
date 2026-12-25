@@ -1,0 +1,2 @@
+iflist: unknown option -- j
+usage: iflist [-HhruVw] [-c count] [-i seconds] [interface ...]

@@ -1,0 +1,16 @@
+# A service VLAN answers SIOCGETVLAN like any VLAN, so it gets its parent
+# whatever its name. v0.0.0 only asked interfaces named vlan*.
+iface em1
+kind ether
+up
+lladdr 02:00:00:00:00:a1
+iface svlan100
+kind vlan
+up
+lladdr 02:00:00:00:00:a1
+vlan-parent em1
+iface vlan7
+kind vlan
+up
+lladdr 02:00:00:00:00:a1
+vlan-parent svlan100

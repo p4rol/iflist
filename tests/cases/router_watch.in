@@ -1,0 +1,144 @@
+# The router case of traffic.in, read a third time one second after the
+# second, for the iflist -w example in iflist.8. The third reading has
+# only what getifaddrs gives, as iflist -w reads it: no kind, parents or
+# addresses.
+elapsed 1
+
+iface lo0
+kind loop
+up
+lladdr 00:00:00:00:00:00
+inet 127.0.0.1 255.0.0.0
+counters 2352249 2352249 1261150353 1261150353
+
+iface ix0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:01
+baudrate 1000000000
+counters 233412790 221904417 30111502711 21360201733
+
+iface em0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:02
+inet 192.168.10.1 255.255.255.0
+baudrate 1000000000
+counters 6700219 12441292 3071632569 12862391677
+
+iface enc0
+kind enc
+link up
+down
+counters 0 0 0 0
+
+iface pflog0
+kind pflog
+up
+counters 0 41871 0 3884125
+
+iface vlan100
+kind vlan
+link up
+up
+lladdr 02:00:00:00:00:01
+vlan-parent ix0
+counters 233400012 221893100 29290001234 20470002345
+
+iface pppoe0
+kind pppoe
+link up
+up
+inet 203.0.113.200 255.255.255.255
+pppoe-parent vlan100
+counters 222612723 211828894 28702802725 20275958060
+
+reading
+
+iface lo0
+kind loop
+up
+lladdr 00:00:00:00:00:00
+inet 127.0.0.1 255.0.0.0
+counters 2352263 2352263 1261151728 1261151728
+
+iface ix0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:01
+baudrate 1000000000
+counters 233413815 221905133 30112777711 21360364233
+
+iface em0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:02
+inet 192.168.10.1 255.255.255.0
+baudrate 1000000000
+counters 6700950 12442307 3071807569 12863629177
+
+iface enc0
+kind enc
+link up
+down
+counters 0 0 0 0
+
+iface pflog0
+kind pflog
+up
+counters 0 41874 0 3884375
+
+iface vlan100
+kind vlan
+link up
+up
+lladdr 02:00:00:00:00:01
+vlan-parent ix0
+counters 233401035 221893815 29291263734 20470164845
+
+iface pppoe0
+kind pppoe
+link up
+up
+inet 203.0.113.200 255.255.255.255
+pppoe-parent vlan100
+counters 222613743 211829606 28704027725 20276108060
+
+reading
+
+iface lo0
+up
+counters 2352273 2352273 1261152728 1261152728
+
+iface ix0
+link up
+up
+counters 233414800 221905827 30113949711 21360511533
+
+iface em0
+link up
+up
+counters 6701652 12443282 3071977569 12864819177
+
+iface enc0
+link up
+down
+counters 0 0 0 0
+
+iface pflog0
+up
+counters 0 41876 0 3884575
+
+iface vlan100
+link up
+up
+counters 233402018 221894508 29292435360 20470312047
+
+iface pppoe0
+link up
+up
+counters 222614723 211830296 28705177725 20276245560

@@ -1,0 +1,32 @@
+# Names sort by driver, then by unit number: em2 before em10. v0.0.0 and
+# the first iflist versions compared names as text (em10 before em2).
+# Groups follow the same order: em2's chain comes before em10's.
+iface em10
+kind ether
+up
+lladdr 02:00:00:00:00:10
+iface em2
+kind ether
+up
+lladdr 02:00:00:00:00:02
+iface vlan10
+kind vlan
+up
+lladdr 02:00:00:00:00:10
+vlan-parent em10
+iface vlan2
+kind vlan
+up
+lladdr 02:00:00:00:00:02
+vlan-parent em2
+iface vether10
+kind ether
+iface vether2
+kind ether
+iface vether100
+kind ether
+iface em1
+kind ether
+iface lo0
+kind loop
+up

@@ -1,0 +1,8 @@
+Interface MAC-Address IPv4-Address Netmask Network-Size Link-Speed Admin Link Type    
+--------- ----------- ------------ ------- ------------ ---------- ----- ---- --------
+pppoe0    em1         -            -       -            -          up    down PPPoE   
+em1       -           -            -       -            -          up    down Ethernet
+em0       -           -            -       -            -          up    up   Ethernet
+em2       -           -            -       -            -          down  down Ethernet
+em3       -           -            -       -            -          down  up   Ethernet
+lo0       -           -            -       -            -          up    -    Loopback

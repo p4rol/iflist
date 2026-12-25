@@ -1,0 +1,9 @@
+00:00:01[K
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type    [K
+--------- ---------- ----- ---- -------- --------- --------- --------- --------[K
+tap0      -          up    up         10        20   10 kbps   20 kbps Ethernet[K
+[J[4A00:00:02[K
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type    [K
+--------- ---------- ----- ---- -------- --------- --------- --------- --------[K
+tap0      -          up    up         20        20   20 kbps   20 kbps Ethernet[K
+[J

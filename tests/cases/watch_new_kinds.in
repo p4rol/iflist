@@ -1,0 +1,107 @@
+# -w: interfaces made while -w runs, read as
+# getifaddrs gives them (no parents, no media): a VLAN without its
+# parent, a pppoe interface that shows as PPP, a tap, WireGuard, and a
+# network card whose speed comes from if_data. Each is shown from the
+# second reading on, with "-" for its first interval. tap0 is destroyed
+# and made again before the second reading: it keeps the first
+# reading's facts (the kind "tunnel" of the later readings stands for
+# anything that differs from them), and its counters start again, so
+# its first interval is "-".
+iface em0
+kind ether
+up
+link up
+baudrate 1000000000
+counters 1000 1000 100000 100000
+
+iface tap0
+kind ether
+up
+link up
+counters 5000 5000 500000 500000
+
+reading 1
+
+iface em0
+up
+link up
+counters 1100 1050 112500 106250
+
+iface tap0
+kind tunnel
+up
+link up
+counters 10 10 1000 1000
+
+iface vlan20
+kind vlan
+up
+link up
+counters 4 4 400 400
+
+iface pppoe1
+kind ppp
+up
+link down
+counters 0 0 0 0
+
+iface tap1
+kind ether
+up
+link up
+counters 2 0 200 0
+
+iface wg0
+kind wireguard
+up
+counters 0 0 0 0
+
+iface em9
+kind ether
+up
+link up
+baudrate 1000000000
+counters 30 20 3000 2000
+
+reading 1
+
+iface em0
+up
+link up
+counters 1300 1150 137500 118750
+
+iface tap0
+kind tunnel
+up
+link up
+counters 30 40 3500 5000
+
+iface vlan20
+kind vlan
+up
+link up
+counters 14 9 1650 1025
+
+iface pppoe1
+kind ppp
+up
+link up
+counters 3 3 150 150
+
+iface tap1
+kind ether
+up
+link up
+counters 52 25 6450 3125
+
+iface wg0
+kind wireguard
+up
+counters 8 8 1000 1000
+
+iface em9
+kind ether
+up
+link up
+baudrate 1000000000
+counters 130 70 15500 8250

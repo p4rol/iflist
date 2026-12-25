@@ -1,0 +1,13 @@
+# A VLAN whose parent is not listed gets a row for the parent with every
+# field "-". v0.0.0 crashed on this (strlen of a NULL field).
+iface em0
+kind ether
+up
+lladdr 02:00:00:00:00:30
+
+iface vlan5
+kind vlan
+up
+lladdr 02:00:00:00:00:31
+inet 10.5.0.1 255.255.255.0
+vlan-parent em9

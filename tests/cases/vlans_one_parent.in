@@ -1,0 +1,28 @@
+# Two VLANs on one parent: both come before it, in name order.
+# The VLAN's own speed is replaced with "-".
+iface em0
+kind ether
+up
+lladdr 02:00:00:00:00:10
+baudrate 100000000
+
+iface em1
+kind ether
+up
+lladdr 02:00:00:00:00:11
+baudrate 1000000000
+
+iface vlan20
+kind vlan
+up
+lladdr 02:00:00:00:00:11
+inet 10.20.0.1 255.255.0.0
+baudrate 1000000000
+vlan-parent em1
+
+iface vlan10
+kind vlan
+down
+lladdr 02:00:00:00:00:11
+inet 10.10.0.1 255.255.255.0
+vlan-parent em1

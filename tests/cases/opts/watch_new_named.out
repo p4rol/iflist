@@ -1,0 +1,9 @@
+00:00:01
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type    
+--------- ---------- ----- ---- -------- --------- --------- --------- --------
+em0       1 Gbps     up    up        100        50  100 kbps   50 kbps Ethernet
+
+00:00:02
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate  Out-Rate Type    
+--------- ---------- ----- ---- -------- --------- --------- --------- --------
+em0       1 Gbps     up    up        200       100  200 kbps  100 kbps Ethernet

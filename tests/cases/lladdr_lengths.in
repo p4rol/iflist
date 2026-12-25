@@ -1,0 +1,21 @@
+# Only a 6-byte link-level address is shown. v0.0.0 printed six bytes
+# whatever the length, reading past shorter addresses. Other lengths, no
+# address and an all-zero address print "-". Upper-case hex is accepted.
+iface em0
+kind ether
+up
+lladdr 02:00:00:00:00:80
+iface gif0
+lladdr 0a:01
+iface ib0
+lladdr 80:00:00:48:fe:80:00:00
+iface lo0
+kind loop
+up
+iface pflog0
+kind pflog
+lladdr 00:00:00:00:00:00
+iface vether0
+lladdr 02:AB:CD:EF:00:81
+iface wide0
+lladdr 00:01:02:03:04:05:06:07:08:09:0a:0b:0c:0d:0e:0f

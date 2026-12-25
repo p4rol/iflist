@@ -1,0 +1,3 @@
+Interface       MAC-Address       IPv4-Address  Netmask Network-Size Link-Speed         Admin Link Type 
+--------------- ----------------- ------------- ------- ------------ ------------------ ----- ---- -----
+abcdefghijklmno 02:ab:cd:ef:01:23 203.0.113.254 /25     128          18446744073.7 Gbps up    -    Other

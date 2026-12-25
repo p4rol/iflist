@@ -1,0 +1,37 @@
+# The Type column comes from the kind the collector found in the kernel
+# (SIOCGETVLAN, PPPOEGETPARMS, ifi_type, IEEE 802.11 media), not from the
+# name. v0.0.0 guessed from the name: lo1, vether0 and iwm0 were "Other",
+# and any name starting "re" was Ethernet.
+iface carp0
+kind carp
+iface em0
+kind ether
+iface enc0
+kind enc
+iface gre0
+kind tunnel
+iface iwm0
+kind wireless
+iface lo0
+kind loop
+iface lo1
+kind loop
+iface mpe0
+iface pflog0
+kind pflog
+iface pfsync0
+kind pfsync
+iface pppoe3
+kind pppoe
+iface pppx0
+kind ppp
+iface svlan7
+kind vlan
+iface veb0
+kind bridge
+iface vether0
+kind ether
+iface vlan5
+kind vlan
+iface wg0
+kind wireguard

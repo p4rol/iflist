@@ -1,0 +1,14 @@
+# The PPPoE parent is what PPPOEGETPARMS gives. pppoe1 has no parent
+# configured (an empty eth_ifname), so it stands alone.
+iface em2
+kind ether
+up
+lladdr 02:00:00:00:00:22
+
+iface pppoe0
+kind pppoe
+up
+pppoe-parent em2
+
+iface pppoe1
+kind pppoe

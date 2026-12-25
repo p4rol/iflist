@@ -1,0 +1,3 @@
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s In-Rate Out-Rate Type    
+--------- ---------- ----- ---- -------- --------- ------- -------- --------
+lo0       -          up    -           -         -       -        - Loopback

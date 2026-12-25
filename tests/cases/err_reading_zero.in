@@ -1,0 +1,5 @@
+iface em0
+reading 1
+iface em0
+reading 0.000000000
+iface em0

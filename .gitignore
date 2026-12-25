@@ -1,0 +1,11 @@
+iflist
+iflist-fixture
+fuzz-replay
+fuzz_fixture
+fuzz.log
+fuzz-corpus/
+fuzz-crashes/
+*.o
+iflist-fixture-fa
+iflist-*.tgz
+rates-test

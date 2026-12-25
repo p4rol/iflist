@@ -1,0 +1,8 @@
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s In-Rate Out-Rate Type     
+--------- ---------- ----- ---- -------- --------- ------- -------- ---------
+vlan7     -          up    -       12.3k      9999  1 Mbps 100 kbps VLAN     
+em7       -          -     -           -         -       -        - -        
+new0      -          up    -           -         -       -        - WireGuard
+nocount0  -          up    -           -         -       -        - Other    
+quiet0    -          up    -           0         0   0 bps    0 bps Ethernet 
+reset0    -          up    -           -         -       -        - Ethernet 

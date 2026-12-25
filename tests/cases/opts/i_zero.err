@@ -1,0 +1,2 @@
+iflist: -i needs whole seconds from 1 to 60
+usage: iflist [-HhruVw] [-c count] [-i seconds] [interface ...]

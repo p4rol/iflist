@@ -1,0 +1,4 @@
+iface em0
+kind ether
+reading
+up

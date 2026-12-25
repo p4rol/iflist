@@ -1,0 +1,2 @@
+iflist: -c needs a whole number from 1 to 1000000000
+usage: iflist [-HhruVw] [-c count] [-i seconds] [interface ...]

@@ -1,0 +1,2 @@
+iface em0
+mtu 1500

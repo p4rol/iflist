@@ -1,0 +1,34 @@
+# Two unrelated chains: pppoe0 on em0 and vlan10 on em1. v0.0.0's sort
+# rules gave pppoe0 < em0 < vlan10 < em1 < pppoe0, so the order depended
+# on qsort and on the input order. Each chain is now a group, groups in
+# the order of their top interface's name.
+iface lo0
+kind loop
+up
+lladdr 00:00:00:00:00:00
+inet 127.0.0.1 255.0.0.0
+
+iface em0
+kind ether
+up
+lladdr 02:00:00:00:00:50
+baudrate 1000000000
+
+iface em1
+kind ether
+up
+lladdr 02:00:00:00:00:51
+baudrate 1000000000
+
+iface vlan10
+kind vlan
+up
+lladdr 02:00:00:00:00:51
+inet 10.10.0.1 255.255.255.0
+vlan-parent em1
+
+iface pppoe0
+kind pppoe
+up
+inet 203.0.113.9 255.255.255.255
+pppoe-parent em0

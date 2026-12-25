@@ -1,0 +1,6 @@
+Interface MAC-Address       IPv4-Address Netmask Network-Size Link-Speed Admin Link Type    
+--------- ----------------- ------------ ------- ------------ ---------- ----- ---- --------
+em0       02:00:00:00:00:02 -            -       -            -          up    up   Ethernet
+ix0       02:00:00:00:00:01 -            -       -            1 Gbps     up    up   Ethernet
+lo0       -                 127.0.0.1    /8      16777216     -          up    -    Loopback
+pflog0    -                 -            -       -            -          up    -    pflog   

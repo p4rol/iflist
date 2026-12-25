@@ -1,0 +1,6 @@
+Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s In-Rate Out-Rate Type    
+--------- ---------- ----- ---- -------- --------- ------- -------- --------
+em0       -          up    up          0         0   0 bps    0 bps Ethernet
+ix0       1 Gbps     up    up          0         0   0 bps    0 bps Ethernet
+lo0       -          up    -           0         0   0 bps    0 bps Loopback
+pflog0    -          up    -           -         -       -        - pflog   

@@ -1,0 +1,29 @@
+# Admin is what the administrator set with ifconfig up or down (IFF_UP);
+# Link is what the kernel reports of the link (no cable, no carrier, no
+# PPPoE session), or "-" when it reports nothing. The two are
+# independent: em3 is set down but its link is up. Up to 0.3.0 a single
+# Status column showed "no link" in place of "up".
+iface em0
+kind ether
+up
+link up
+iface em1
+kind ether
+up
+link down
+iface em2
+kind ether
+down
+link down
+iface em3
+kind ether
+down
+link up
+iface lo0
+kind loop
+up
+iface pppoe0
+kind pppoe
+up
+link down
+pppoe-parent em1

@@ -1,0 +1,6 @@
+Interface MAC-Address       IPv4-Address Netmask Network-Size Link-Speed Admin Link Type    
+--------- ----------------- ------------ ------- ------------ ---------- ----- ---- --------
+vlan5     em0               -            -       -            -          up    -    VLAN    
+em0       02:00:00:00:00:40 -            -       -            1 Gbps     up    -    Ethernet
+bridge0   -                 -            -       -            -          up    -    Other   
+carp0     -                 192.0.2.50   /24     256          -          up    -    Other   

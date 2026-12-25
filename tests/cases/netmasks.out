@@ -1,0 +1,14 @@
+Interface MAC-Address IPv4-Address Netmask     Network-Size Link-Speed Admin Link Type 
+--------- ----------- ------------ ----------- ------------ ---------- ----- ---- -----
+vether0   -           10.0.0.1     /8          16777216     -          down  -    Other
+vether1   -           172.16.0.1   /16         65536        -          down  -    Other
+vether2   -           192.168.1.1  /24         256          -          down  -    Other
+vether3   -           192.0.2.1    /30         4            -          down  -    Other
+vether4   -           192.0.2.5    /31         2            -          down  -    Other
+vether5   -           192.0.2.9    /32         1            -          down  -    Other
+vether6   -           128.0.0.1    /2          1073741824   -          down  -    Other
+vether7   -           192.0.2.13   -           -            -          down  -    Other
+vether8   -           -            -           -            -          down  -    Other
+vether9   -           10.9.0.1     /0          4294967296   -          down  -    Other
+vether10  -           10.10.0.1    /1          2147483648   -          down  -    Other
+vether11  -           10.11.0.1    255.0.255.0 65536        -          down  -    Other

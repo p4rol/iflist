@@ -1,0 +1,6 @@
+Interface MAC-Address       IPv4-Address Netmask Network-Size Link-Speed Admin Link Type    
+--------- ----------------- ------------ ------- ------------ ---------- ----- ---- --------
+pppoe0    em0               -            -       -            -          up    -    PPPoE   
+em0       02:00:00:00:00:60 -            -       -            -          up    -    Ethernet
+vlan10    vlan20            -            -       -            -          up    -    VLAN    
+vlan20    02:00:00:00:00:62 -            -       -            -          up    -    VLAN    

@@ -1,0 +1,7 @@
+# The longest time between two readings the format takes: 2^64 - 1 ns.
+elapsed 18446744073.709551615
+iface em0
+kind ether
+reading
+iface em0
+kind ether

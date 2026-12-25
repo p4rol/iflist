@@ -1,0 +1,47 @@
+# A typical OpenBSD router: PPPoE over a VLAN over ix0, a LAN on em0,
+# plus lo0, enc0 and pflog0. Addresses are documentation ranges; MACs
+# are made up. Records are in kernel index order. Link states are as
+# OpenBSD reports them: lo0 and pflog0 report none.
+iface lo0
+kind loop
+up
+lladdr 00:00:00:00:00:00
+inet 127.0.0.1 255.0.0.0
+
+iface ix0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:01
+baudrate 1000000000
+
+iface em0
+kind ether
+link up
+up
+lladdr 02:00:00:00:00:02
+inet 192.168.10.1 255.255.255.0
+baudrate 1000000000
+
+iface enc0
+kind enc
+link up
+down
+
+iface pflog0
+kind pflog
+up
+
+iface vlan100
+kind vlan
+link up
+up
+lladdr 02:00:00:00:00:01
+vlan-parent ix0
+
+iface pppoe0
+kind pppoe
+link up
+up
+inet 203.0.113.200 255.255.255.255
+pppoe-parent vlan100
