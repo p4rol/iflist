@@ -2,6 +2,18 @@
 
 Each fix names the test that fails without it.
 
+## Unreleased
+
+### Fixed
+
+- `make test` on a machine with one CPU: after many fixture runs
+  `run_cases.sh` waited the whole 10-second limit, although the run had
+  ended (ksh took the watchdog's TERM just before it waited), so the
+  cases would take hours. The driver now runs under timeout(1), and
+  `IFLIST_CASE_LIMIT` sets the limit. Results were never wrong. Test:
+  `tests/run_cases_test.sh` (600 instant runs with every CPU busy: no
+  wait for the limit; a hanging driver is still killed and reported).
+
 ## 0.10.1 (2026-12-25)
 
 ### Added

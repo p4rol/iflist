@@ -23,37 +23,34 @@
 # forwards and reversed: the table must not depend on the order the kernel
 # lists interfaces in. Every line of the table must have the same length,
 # since every column is padded. With NAME.err, it must exit 2 and print exactly
-# NAME.err on standard error. A run that takes over 10 seconds is killed
-# and fails.
+# NAME.err on standard error. A run that takes over 10 seconds
+# (IFLIST_CASE_LIMIT) is killed by timeout(1) and fails.
 
 set -u
 
 driver=$1
 dir=$2
-limit=10
+limit=${IFLIST_CASE_LIMIT:-10}
 pass=0
 fail=0
 work=$(mktemp -d "${TMPDIR:-/tmp}/iflist-cases.XXXXXXXX") || exit 1
 trap 'rm -rf "$work"' EXIT
 
+command -v timeout >/dev/null || {
+	echo "run_cases.sh: needs timeout(1)" >&2
+	exit 1
+}
+
 # run ARGS...: run the driver with a time limit; sets rc (124: killed).
+# timeout sends TERM after the limit, KILL a second later (exit 137). No
+# watchdog shell is signalled: ksh can take a trapped signal just before
+# it waits, and then waits for the whole limit.
 run() {
-	rm -f "$work/killed"
-	"$driver" "$@" >"$work/out" 2>"$work/err" &
-	pid=$!
-	(
-		trap 'kill "$s" 2>/dev/null; exit 0' TERM
-		sleep "$limit" &
-		s=$!
-		wait "$s"
-		kill -9 "$pid" 2>/dev/null && echo killed >"$work/killed"
-	) &
-	dog=$!
-	wait "$pid"
+	timeout -k 1 "$limit" "$driver" "$@" >"$work/out" 2>"$work/err"
 	rc=$?
-	kill "$dog" 2>/dev/null
-	wait "$dog" 2>/dev/null
-	[ -f "$work/killed" ] && rc=124
+	case $rc in
+	124|137) rc=124 ;;
+	esac
 }
 
 # report CASE WHAT WANT GOT

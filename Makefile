@@ -94,6 +94,7 @@ tests/fuzz/replay_main.o: tests/fuzz/replay_main.c
 
 test: iflist-fixture fuzz-replay rates-test
 	sh tests/run_cases.sh ./iflist-fixture tests/cases
+	sh tests/run_cases_test.sh tests/run_cases.sh
 	./rates-test
 	./fuzz-replay tests/cases/*.in
 	sh tests/man.sh iflist.8
