@@ -101,6 +101,11 @@ test: iflist-fixture fuzz-replay rates-test
 	sh tests/version.sh
 	sh tests/fish.sh ./iflist-fixture
 	sh tests/licence.sh .
+	sh tests/screenshots.sh ./iflist-fixture tests/cases docs README.md
+
+# The README's pictures, drawn from the fixture cases.
+screenshots: iflist-fixture
+	sh tests/screenshots.sh -w ./iflist-fixture tests/cases docs README.md
 
 test-root: iflist
 	sh tests/root/interfaces.sh ./iflist
@@ -149,4 +154,4 @@ clean:
 	    fuzz_fixture fuzz.log *.o tests/*.o tests/fuzz/*.o
 
 .PHONY: all test test-root test-pledge compare-v0 fuzz analyze \
-    test-failalloc package package-check install clean
+    test-failalloc package package-check install clean screenshots

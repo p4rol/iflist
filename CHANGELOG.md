@@ -4,6 +4,14 @@ Each fix names the test that fails without it.
 
 ## Unreleased
 
+### Added
+
+- Pictures in the README of `iflist` and `iflist -r pppoe0 em0`, drawn as
+  SVG from the made-up router of the test cases by `make screenshots`;
+  the tables stay under them as text. Test: `tests/screenshots.sh` in
+  `make test` draws them again and fails when a picture, or the README's
+  text of it, differs from the program's output.
+
 ### Fixed
 
 - `make test` on a machine with one CPU: after many fixture runs

@@ -5,6 +5,11 @@ address, first IPv4 address, netmask and network size, link speed,
 administrative state (Admin), link state (Link) and type. VLAN and
 PPPoE interfaces show their parent and are listed next to it.
 
+![iflist on a router: pppoe0 on vlan100 on ix0, the LAN on em0, then enc0, lo0 and pflog0](docs/iflist.svg)
+
+<details>
+<summary>The same table as text</summary>
+
 ```
 Interface MAC-Address       IPv4-Address  Netmask Network-Size Link-Speed Admin Link Type
 --------- ----------------- ------------- ------- ------------ ---------- ----- ---- --------
@@ -16,6 +21,11 @@ enc0      -                 -             -       -            -          down  
 lo0       -                 127.0.0.1     /8      16777216     -          up    -    Loopback
 pflog0    -                 -             -       -            -          up    -    pflog
 ```
+
+</details>
+
+The pictures and tables in this README are drawn from the test cases: the
+router is made up.
 
 ## Usage
 
@@ -31,6 +41,12 @@ iflist [-HhruVw] [-c count] [-i seconds] [interface ...]
 - `-r` reads the interfaces twice, a second apart, and prints the
   traffic per second instead of the addresses:
 
+  ![iflist -r pppoe0 em0: packets and bits per second in and out of pppoe0,
+  vlan100, ix0 and em0](docs/iflist-traffic.svg)
+
+  <details>
+  <summary>The same table as text</summary>
+
   ```
   Interface Link-Speed Admin Link In-Pkt/s Out-Pkt/s   In-Rate Out-Rate Type
   --------- ---------- ----- ---- -------- --------- --------- -------- --------
@@ -39,6 +55,9 @@ iflist [-HhruVw] [-c count] [-i seconds] [interface ...]
   ix0       1 Gbps     up    up       1025       716 10.2 Mbps 1.3 Mbps Ethernet
   em0       1 Gbps     up    up        731      1015  1.4 Mbps 9.9 Mbps Ethernet
   ```
+
+  </details>
+
 - `-w` goes on: a traffic table every second, each under the one before
   and after a line with the time, until Ctrl-C. Each reading ends one
   interval and starts the next, so every packet is counted in exactly
@@ -85,6 +104,8 @@ make test       # fixture cases, fuzz checks and fish completions; any
                 # POSIX system (fish completions are tried only with fish)
 make fuzz       # fuzz for 60 s (clang with libFuzzer, e.g. Linux)
 make compare-v0 # compare with v0.0.0 on this machine (OpenBSD)
+make screenshots    # draw the README's pictures again from the test
+                    # cases (make test checks they are current)
 doas make test-root  # create test interfaces and check them (OpenBSD
                      # test machine, not a router)
 ```
