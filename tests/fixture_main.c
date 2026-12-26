@@ -17,11 +17,13 @@
  * iflist-fixture: iflist reading interface records from a fixture file
  * (see fixture.c) instead of from the kernel.
  *
- *	iflist-fixture [-R] [-k K] file [-- iflist-argument ...]
+ *	iflist-fixture [-R] [-k K] [-t seconds] file [-- iflist-argument ...]
  *
  * -k K rotates the records left by K before the model sees them, and -R
  * then reverses them, so tests can check that the output does not depend
- * on the order the kernel lists interfaces in. The arguments after "--"
+ * on the order the kernel lists interfaces in. -t sets an alarm: a run
+ * that takes longer is killed by SIGALRM (exit status 142 in sh), so a
+ * test runner needs no second process to time it. The arguments after "--"
  * are iflist's own options and interface names; the exit status and
  * messages are iflist's, except that a fixture error exits 2 with an
  * "iflist-fixture:" message.
@@ -30,6 +32,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "iflist.h"
 
@@ -45,7 +48,7 @@ struct fixture {
 static void
 usage(void)
 {
-	fprintf(stderr, "usage: iflist-fixture [-R] [-k K] file "
+	fprintf(stderr, "usage: iflist-fixture [-R] [-k K] [-t seconds] file "
 	    "[-- iflist-argument ...]\n");
 	exit(2);
 }
@@ -170,6 +173,7 @@ int
 main(int argc, char *argv[])
 {
 	struct fixture fx;
+	unsigned long t;
 	char *end;
 	int i, rc;
 
@@ -183,6 +187,13 @@ main(int argc, char *argv[])
 			if (argv[i][0] < '0' || argv[i][0] > '9' ||
 			    *end != '\0' || errno != 0)
 				usage();
+		} else if (strcmp(argv[i], "-t") == 0 && i + 1 < argc) {
+			errno = 0;
+			t = strtoul(argv[++i], &end, 10);
+			if (argv[i][0] < '1' || argv[i][0] > '9' ||
+			    *end != '\0' || errno != 0 || t > 3600)
+				usage();
+			alarm((unsigned int)t);
 		} else
 			usage();
 	}

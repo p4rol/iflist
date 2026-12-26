@@ -24,7 +24,7 @@
 # lists interfaces in. Every line of the table must have the same length,
 # since every column is padded. With NAME.err, it must exit 2 and print exactly
 # NAME.err on standard error. A run that takes over 10 seconds
-# (IFLIST_CASE_LIMIT) is killed by timeout(1) and fails.
+# (IFLIST_CASE_LIMIT) is killed by the driver's own alarm (-t) and fails.
 
 set -u
 
@@ -36,21 +36,15 @@ fail=0
 work=$(mktemp -d "${TMPDIR:-/tmp}/iflist-cases.XXXXXXXX") || exit 1
 trap 'rm -rf "$work"' EXIT
 
-command -v timeout >/dev/null || {
-	echo "run_cases.sh: needs timeout(1)" >&2
-	exit 1
-}
-
 # run ARGS...: run the driver with a time limit; sets rc (124: killed).
-# timeout sends TERM after the limit, KILL a second later (exit 137). No
-# watchdog shell is signalled: ksh can take a trapped signal just before
-# it waits, and then waits for the whole limit.
+# The driver's -t alarm kills it with SIGALRM (142). No second process
+# times it: a watchdog shell can take its TERM just before it waits, and
+# OpenBSD's timeout(1) can miss a child that exits at once, and then both
+# wait for the whole limit.
 run() {
-	timeout -k 1 "$limit" "$driver" "$@" >"$work/out" 2>"$work/err"
+	"$driver" -t "$limit" "$@" >"$work/out" 2>"$work/err"
 	rc=$?
-	case $rc in
-	124|137) rc=124 ;;
-	esac
+	[ "$rc" -eq 142 ] && rc=124
 }
 
 # report CASE WHAT WANT GOT

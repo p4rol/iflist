@@ -16,15 +16,22 @@
 #
 # Check the time limit of tests/run_cases.sh with fake drivers.
 #
-#   sh tests/run_cases_test.sh tests/run_cases.sh
+#   sh tests/run_cases_test.sh tests/run_cases.sh ./iflist-fixture
 #
 # 1. A driver that exits at once must never wait for the time limit, also
 #    when every CPU is busy (a one-CPU machine waited 10 seconds a run).
-# 2. A driver that hangs must be killed after the limit and reported.
+# 2. A driver that hangs until its -t alarm must be reported as killed.
+# 3. iflist-fixture -t 1 on a fixture that never comes (a FIFO nobody
+#    writes) is killed by SIGALRM after a second.
 
 set -u
 
 runner=$1
+driver=$2
+# The fast driver runs with the usual 10-second limit: a run that waits
+# for it leaves a gap of 10 seconds, far above any stall the busy CPUs
+# cause. The hanging driver gets 3, to keep the test short.
+fastlimit=10
 limit=3
 ncase=200
 fail=0
@@ -36,7 +43,10 @@ mkdir "$work/fast" "$work/hang"
 # The fast driver logs the second it starts in, so a wait shows as a gap.
 printf '#!/bin/sh\ndate +%%s >>"%s/starts"\necho ok\n' "$work" \
     >"$work/fast.sh"
-printf '#!/bin/sh\nexec sleep 30\n' >"$work/hang.sh"
+# The hanging driver dies of SIGALRM after its -t seconds, as
+# iflist-fixture does; without -t it hangs for 30.
+printf '#!/bin/sh\n[ "$1" = -t ] && sleep "$2" && kill -ALRM $$\nsleep 30\n' \
+    >"$work/hang.sh"
 chmod +x "$work/fast.sh" "$work/hang.sh"
 # Cases of one interface: three runs each (as it is, -k 0, -R -k 0).
 i=0
@@ -58,13 +68,13 @@ while [ "$i" -lt $((4 * ncpu)) ]; do
 	hogs="$hogs $!"
 	i=$((i + 1))
 done
-IFLIST_CASE_LIMIT=$limit sh "$runner" "$work/fast.sh" "$work/fast" \
+IFLIST_CASE_LIMIT=$fastlimit sh "$runner" "$work/fast.sh" "$work/fast" \
     >"$work/out1" 2>&1
 rc=$?
 for h in $hogs; do kill "$h" 2>/dev/null; done
 hogs=
-# The longest time between two runs, in whole seconds: 0 or 1 unless the
-# runner waited for the limit.
+# The longest time between two runs, in whole seconds: a few at most
+# unless the runner waited for the limit.
 gap=$(awk 'NR > 1 && $1 - last > max { max = $1 - last }
     { last = $1 } END { print max + 0 }' "$work/starts")
 runs=$(wc -l <"$work/starts" | tr -d ' ')
@@ -73,9 +83,9 @@ if [ "$rc" -ne 0 ] || ! grep -q "^fixture cases: $ncase passed, 0 failed\$" \
 	echo "FAIL fast driver: exit $rc"
 	sed 's/^/    /' "$work/out1"
 	fail=$((fail + 1))
-elif [ "$gap" -ge 2 ]; then
+elif [ "$gap" -ge $((fastlimit - 2)) ]; then
 	echo "FAIL fast driver: ${gap}s between two of $runs runs, the runner" \
-	    "waited for the ${limit}s limit"
+	    "waited for the ${fastlimit}s limit"
 	fail=$((fail + 1))
 fi
 
@@ -96,9 +106,26 @@ elif [ "$took" -gt $((limit + 3)) ]; then
 	fail=$((fail + 1))
 fi
 
+# 3. The real driver's alarm. A writer opens the FIFO after 10 seconds, so
+# a driver without the alarm ends instead of hanging the test.
+mkfifo "$work/fifo"
+(sleep 10; exec 3<>"$work/fifo") &
+safety=$!
+start=$(date +%s)
+"$driver" -t 1 "$work/fifo" >"$work/out3" 2>&1
+rc=$?
+took=$(($(date +%s) - start))
+kill "$safety" 2>/dev/null
+if [ "$rc" -ne 142 ] || [ "$took" -gt 3 ]; then
+	echo "FAIL $driver -t 1: exit $rc after ${took}s, want 142 (SIGALRM)" \
+	    "after 1s"
+	sed 's/^/    /' "$work/out3"
+	fail=$((fail + 1))
+fi
+
 if [ "$fail" -eq 0 ]; then
-	echo "runner: 2 checks, 0 failed"
+	echo "runner: 3 checks, 0 failed"
 else
-	echo "runner: 2 checks, $fail failed"
+	echo "runner: 3 checks, $fail failed"
 fi
 [ "$fail" -eq 0 ]

@@ -9,10 +9,14 @@ Each fix names the test that fails without it.
 - `make test` on a machine with one CPU: after many fixture runs
   `run_cases.sh` waited the whole 10-second limit, although the run had
   ended (ksh took the watchdog's TERM just before it waited), so the
-  cases would take hours. The driver now runs under timeout(1), and
-  `IFLIST_CASE_LIMIT` sets the limit. Results were never wrong. Test:
-  `tests/run_cases_test.sh` (600 instant runs with every CPU busy: no
-  wait for the limit; a hanging driver is still killed and reported).
+  cases would take hours. OpenBSD's timeout(1), tried first, does the
+  same now and then (a child that exits at once). Now `iflist-fixture
+  -t seconds` sets an alarm and SIGALRM kills a run that takes longer,
+  so no second process times it; `IFLIST_CASE_LIMIT` sets the limit.
+  Results were never wrong. Test: `tests/run_cases_test.sh` (600
+  instant runs with every CPU busy: no wait for the limit; a driver that
+  hangs until its alarm is reported as killed; `iflist-fixture -t 1` on a
+  FIFO nobody writes dies of SIGALRM after a second).
 
 ## 0.10.1 (2026-12-25)
 
