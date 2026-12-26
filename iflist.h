@@ -31,7 +31,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#define IFLIST_VERSION	"0.10.1"
+#define IFLIST_VERSION	"0.10.2"
 
 #define IFL_NAMESIZ	16	/* IFNAMSIZ on OpenBSD and Linux */
 #define IFL_SPEEDSIZ	32

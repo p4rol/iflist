@@ -2,7 +2,7 @@
 
 Each fix names the test that fails without it.
 
-## Unreleased
+## 0.10.2 (2026-12-26)
 
 ### Added
 
